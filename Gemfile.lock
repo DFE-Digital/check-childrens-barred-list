@@ -176,7 +176,7 @@ GEM
       logger
     faraday-follow_redirects (0.3.0)
       faraday (>= 1, < 3)
-    faraday-net_http (3.4.2)
+    faraday-net_http (3.5.0)
       net-http (~> 0.5)
     ferrum (0.19.2)
       addressable (~> 2.5)
@@ -239,7 +239,8 @@ GEM
       thor
       tilt
     hashdiff (1.1.1)
-    hashie (5.0.0)
+    hashie (5.2.0)
+      logger
     html-attributes-utils (1.0.2)
       activesupport (>= 6.1.4.4)
     httparty (0.25.1)
@@ -297,7 +298,7 @@ GEM
     multi_json (1.17.0)
     multi_xml (0.6.0)
     mutex_m (0.3.0)
-    net-http (0.8.0)
+    net-http (0.9.1)
       uri (>= 0.11.1)
     net-imap (0.6.6)
       date
@@ -333,9 +334,9 @@ GEM
       logger
       rack (>= 2.2.8)
       rack-protection (>= 2.2.0)
-    omniauth-oauth2 (1.8.0)
-      oauth2 (>= 1.4, < 3)
-      omniauth (~> 2.0)
+    omniauth-oauth2 (1.10.1)
+      oauth2 (>= 2.0.2, < 3)
+      omniauth (~> 2.3, >= 2.3.1)
     omniauth-rails_csrf_protection (1.0.2)
       actionpack (>= 4.2)
       omniauth (~> 2.0)
@@ -661,7 +662,7 @@ DEPENDENCIES
   launchy
   mutex_m
   okcomputer
-  omniauth-oauth2 (~> 1.8)
+  omniauth-oauth2 (~> 1.10)
   omniauth-rails_csrf_protection
   omniauth_openid_connect
   ostruct (~> 0.6)
