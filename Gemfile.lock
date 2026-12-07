@@ -265,7 +265,7 @@ GEM
       bindata
       faraday (~> 2.0)
       faraday-follow_redirects
-    jwt (2.10.3)
+    jwt (3.3.2)
       base64
     kramdown (2.4.0)
       rexml
