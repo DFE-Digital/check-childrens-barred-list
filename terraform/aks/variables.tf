@@ -158,6 +158,7 @@ locals {
 
   app_env_values = merge(
     local.app_config,
+    local.airbyte_variables,
     {
       BIGQUERY_PROJECT_ID = "teaching-qualifications",
       BIGQUERY_DATASET    = var.environment == "preproduction" ? "ccbl_events_preprod" : "ccbl_events_${var.environment}",
@@ -169,9 +170,12 @@ locals {
 
   app_resource_group_name = "${var.azure_resource_prefix}-${var.service_short}-${var.config_short}-rg"
 
-  app_secrets = {
-    DATABASE_URL = module.postgres.url,
-    REDIS_URL    = module.redis.url,
-    GOOGLE_CLOUD_CREDENTIALS = var.enable_dfe_analytics_federated_auth ? module.dfe_analytics[0].google_cloud_credentials : null
-  }
+  app_secrets = merge(
+    local.airbyte_secrets,
+    {
+      DATABASE_URL = module.postgres.url,
+      REDIS_URL    = module.redis.url,
+      GOOGLE_CLOUD_CREDENTIALS = var.enable_dfe_analytics_federated_auth ? module.dfe_analytics[0].google_cloud_credentials : null
+    }
+  )
 }

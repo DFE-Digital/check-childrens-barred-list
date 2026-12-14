@@ -5,6 +5,7 @@ DfE::Analytics.configure do |config|
   config.environment = HostingEnvironment.environment_name
   config.entity_table_checks_enabled = true
   config.azure_federated_auth = ENV.include? "GOOGLE_CLOUD_CREDENTIALS"
+  config.airbyte_enabled = ENV["ENABLE_AIRBYTE"] == "true"
 
   config.enable_analytics =
     proc do
