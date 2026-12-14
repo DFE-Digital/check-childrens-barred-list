@@ -19,6 +19,12 @@ provider "kubernetes" {
   }
 }
 
+provider "airbyte" {
+  server_url    = "${local.airbyte_server_url}/api/public/v1"
+  client_id     = try(module.infrastructure_secrets.map.AIRBYTE-CLIENT-ID, "")
+  client_secret = try(module.infrastructure_secrets.map.AIRBYTE-CLIENT-SECRET, "")
+}
+
 provider "statuscake" {
   api_token = data.azurerm_key_vault_secret.statuscake_api_token.value
 }

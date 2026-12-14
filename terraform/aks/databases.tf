@@ -18,6 +18,7 @@ module "postgres" {
 
   azure_enable_high_availability = var.postgres_enable_high_availability
   azure_maintenance_window       = var.azure_maintenance_window
+  use_airbyte                    = var.pg_airbyte_enabled
 }
 
 module "redis" {
