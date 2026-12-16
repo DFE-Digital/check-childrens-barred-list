@@ -33,7 +33,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Enable or disable maintenance mode
-        uses: DFE-Digital/github-actions/maintenance@a271c89fd1845407934a08cee1aea8428b2391ce # master on 2026-11-04, the repo has no version tags
+        uses: DFE-Digital/github-actions/maintenance@627d6b123893ac291a37cf4e7cb4c897217d0af1 # master on 2026-11-04, the repo has no version tags
         with:
           azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
           azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
