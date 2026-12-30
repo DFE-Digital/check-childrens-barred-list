@@ -200,10 +200,16 @@ maintenance-image-push: ## Build and push the maintenance page image. Usage: mak
 
 maintenance-fail-over: get-cluster-credentials ## Point the environment at the maintenance page. Usage: make production maintenance-fail-over MAINTENANCE_IMAGE_TAG=<tag>
 	$(eval export CONFIG)
+	$(eval export TEMP_ROUTE)
 	./maintenance_page/scripts/failover.sh
+	$(if $(filter true,$(STOP_SERVICE)),kubectl -n "$$(jq -r '.namespace' terraform/aks/config/${CONFIG}.tfvars.json)" scale deployment/check-childrens-barred-list-${CONFIG} --replicas=0,)
 
 enable-maintenance: maintenance-image-push maintenance-fail-over ## Usage: make production enable-maintenance GITHUB_TOKEN=<token with write:packages>
 
 disable-maintenance: get-cluster-credentials ## Point the environment back at the app. Usage: make production disable-maintenance
 	$(eval export CONFIG)
+	$(eval NAMESPACE=$(shell jq -r ".namespace" terraform/aks/config/${CONFIG}.tfvars.json))
+	$(eval REPLICAS=$(shell jq -r '.replicas // 1' terraform/aks/config/${CONFIG}.tfvars.json))
+	kubectl -n ${NAMESPACE} scale deployment/check-childrens-barred-list-${CONFIG} --replicas ${REPLICAS}
+	kubectl -n ${NAMESPACE} rollout status deployment/check-childrens-barred-list-${CONFIG} --timeout=300s
 	./maintenance_page/scripts/failback.sh
